@@ -5,11 +5,11 @@ export default function AuthLayout(){
         <div className="min-h-screen w-full grid grid-cols-2 items-center">
             {/*kiri */}
             <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center">
-                <img src="https://www.invofest-harkatnegeri.com/assets/text-image.png"
+                {/* <img src="https://www.invofest-harkatnegeri.com/assets/text-image.png"
                     alt=""
                     className="w-96"
-                />
-                <p>Invofest (Informatics vocational Festival)</p>
+                /> */}
+                <p className="text-7xl text-purple-700 font-bold text-center mb-1">Event Management</p>
 
             </div>
 

@@ -9,12 +9,14 @@ import { useAuthStore } from "../store/useAuthStore";
 
 
 const schema = z.object({
-    email: z.string().email("Email harus diisi"),
+    nim: z.string()
+        .min(8, "NIM minimal 8 digit")
+        .max(10, "NIM maksimal 10 digit")
+        .regex(/^\d+$/, "NIM harus berupa angka"),
     password: z.string().min(6, "Password minimal 6 karakter"),
 });
-
 type LoginForm = {
-    email: string;
+    nim: string;
     password: string;
 };
 
@@ -27,11 +29,11 @@ export default function Login() {
     const login = useAuthStore((state) => state.login);
 
     const onSubmit = (data: LoginForm) => {
-        if(data.email == "vaenamiftakhurrisko@gmail.com" && data.password == "24090100") {
+        if(data.nim == "24090100" && data.password == "24090100") {
             //login sukses
             alert("login sukses");
             
-            login(data.email);
+            login(data.nim);
 
             navigate("/dashboard");
         } else {
@@ -48,10 +50,11 @@ export default function Login() {
 
                 <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
                     <InputText
-                        label="Email"
-                        name="email"
+                        label="NIM"
+                        name="nim"
+                        type="text"
                         register={register}
-                        error={errors.email?.message}
+                        error={errors.nim?.message}
                     />
                     <PasswordInput
                         label="Password"
@@ -61,7 +64,7 @@ export default function Login() {
                     />
                     <button
                         type="submit"
-                        className="w-full bg-red-900 hover:bg-red-800 text-white font-semibold py-3 rounded-lg mt-2"
+                        className="w-full bg-purple-600 hover:bg-purple-800 text-white font-semibold py-3 rounded-lg mt-2"
                     >
                         Login
                     </button>
